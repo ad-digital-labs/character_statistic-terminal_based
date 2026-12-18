@@ -91,6 +91,30 @@ int main(int argc, char *argv[])
     if(argc == 2)
     {
         strcpy(file_name, argv[1]);
+
+        printf("Processing file: %s\n", file_name);
+
+        res = init();
+
+        if( ( res=process() ) == P_OK )
+        {
+            printf("Character statistics:\n");
+            for (int i = 0; i < 256; i++)
+            {
+                if(chars[i] > 0)
+                {
+                    printf("Character '%c' (ASCII %d): %d occurrences\n", i, i, chars[i]);
+                };
+            };
+
+            printf("Total characters processed: %d\n", char_count);
+        }
+        else
+        {
+            print_err(res);
+        };
+
+
     }
     else
     {
